@@ -1,0 +1,61 @@
+from setuptools import setup, find_packages
+
+setup(
+    name="industrial-vision-system",
+    version="1.0.0",
+    author="Your Name",
+    author_email="you@example.com",
+    description="Real-time image segmentation and object tracking for industrial inspection",
+    long_description=open("README.md").read(),
+    long_description_content_type="text/markdown",
+    url="https://github.com/YOUR_USERNAME/industrial-vision-system",
+    packages=find_packages(where="src"),
+    package_dir={"": "src"},
+    python_requires=">=3.9",
+    install_requires=[
+        "torch>=2.0.0",
+        "torchvision>=0.15.0",
+        "opencv-python-headless>=4.8.0",
+        "ultralytics>=8.0.0",
+        "numpy>=1.24.0",
+        "scipy>=1.11.0",
+        "fastapi>=0.104.0",
+        "uvicorn[standard]>=0.24.0",
+        "hydra-core>=1.3.0",
+        "omegaconf>=2.3.0",
+        "prometheus-client>=0.18.0",
+        "Pillow>=10.0.0",
+        "tqdm>=4.66.0",
+    ],
+    extras_require={
+        "dev": [
+            "pytest>=7.4.0",
+            "pytest-cov>=4.1.0",
+            "pytest-asyncio>=0.21.0",
+            "httpx>=0.25.0",
+            "ruff>=0.1.0",
+            "black>=23.9.0",
+            "mypy>=1.5.0",
+        ],
+        "tensorrt": ["tensorrt>=8.6.0"],
+    },
+    classifiers=[
+        "Development Status :: 5 - Production/Stable",
+        "Intended Audience :: Developers",
+        "Topic :: Scientific/Engineering :: Artificial Intelligence",
+        "Topic :: Scientific/Engineering :: Image Recognition",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "License :: OSI Approved :: MIT License",
+    ],
+    keywords="computer-vision object-detection segmentation tracking industrial opencv pytorch yolov8",
+    entry_points={
+        "console_scripts": [
+            "ivs-evaluate=scripts.evaluate:main",
+            "ivs-train=scripts.train:main",
+            "ivs-serve=src.pipeline.api:main",
+        ]
+    },
+)

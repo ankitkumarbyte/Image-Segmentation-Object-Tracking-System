@@ -1,0 +1,59 @@
+# ────────────────────────────────────────────────────────────
+# Industrial Vision System — Base Configuration
+# Override any field via CLI: python scripts/evaluate.py model.conf_threshold=0.5
+# ────────────────────────────────────────────────────────────
+
+defaults:
+  - _self_
+
+model:
+  name: yolov8                       # maskrcnn | yolov8 | sam | ensemble
+  variant: medium                    # nano | small | medium | large | xlarge
+  weights_path: weights/yolov8m-seg.pt
+  conf_threshold: 0.45
+  iou_threshold: 0.45
+  device: auto                       # auto | cuda | cpu | mps
+  input_size: 640
+  half_precision: true
+  max_detections: 300
+  industrial_preprocessing: true     # CLAHE + denoising
+
+tracker:
+  name: bytetrack                    # bytetrack | deepsort | sort
+  max_age: 30
+  min_hits: 3
+  iou_threshold: 0.3
+  low_conf_iou: 0.2
+  high_conf_thresh: 0.6
+
+evaluation:
+  metrics:
+    - mAP
+    - mAP_50_95
+    - IoU
+    - MOTA
+    - MOTP
+    - IDF1
+    - precision
+    - recall
+  iou_thresholds: [0.5, 0.75]
+  save_results: true
+  output_dir: runs/eval
+  visualize: true
+
+pipeline:
+  batch_size: 4
+  num_workers: 4
+  prefetch_factor: 2
+  log_interval: 100                  # Log every N frames
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  workers: 2
+  log_level: info
+
+logging:
+  level: INFO
+  format: json                       # json | text
+  output_dir: logs/
